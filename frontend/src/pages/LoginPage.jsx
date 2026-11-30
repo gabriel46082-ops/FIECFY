@@ -16,6 +16,7 @@ export default function LoginPage() {
 
   async function handleSubmit(e) {
     e.preventDefault();
+    if (loading) return; // Evita enviar o cadastro duas vezes no duplo clique
     setLoading(true);
     try {
       if (isRegister) {
@@ -25,16 +26,14 @@ export default function LoginPage() {
       }
       navigate('/');
     } catch (error) {
-      const validationErrors = error.response?.data?.erros || error.response?.data?.errors;
-      if (validationErrors) {
-        const firstError = Object.values(validationErrors)[0][0];
-        toast.error(firstError === 'The email has already been taken.' ? 'Este e-mail já está cadastrado.' : firstError);
+      const erros = error.response?.data?.erros;
+      if (erros?.email) {
+        toast.error('Este e-mail já está em uso. Tente fazer login ou use outro e-mail.');
+      } else if (erros) {
+        const primeiroErro = Object.values(erros)[0][0];
+        toast.error(primeiroErro);
       } else {
-        toast.error(
-          error.response?.data?.mensagem ||
-          error.response?.data?.message ||
-          'Erro ao autenticar. Verifique seus dados.'
-        );
+        toast.error(error.response?.data?.mensagem || 'Erro ao autenticar. Verifique seus dados.');
       }
     } finally {
       setLoading(false);
