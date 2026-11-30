@@ -25,7 +25,17 @@ export default function LoginPage() {
       }
       navigate('/');
     } catch (error) {
-      toast.error(error.response?.data?.message || 'Erro ao autenticar. Verifique seus dados.');
+      const validationErrors = error.response?.data?.erros || error.response?.data?.errors;
+      if (validationErrors) {
+        const firstError = Object.values(validationErrors)[0][0];
+        toast.error(firstError === 'The email has already been taken.' ? 'Este e-mail já está cadastrado.' : firstError);
+      } else {
+        toast.error(
+          error.response?.data?.mensagem ||
+          error.response?.data?.message ||
+          'Erro ao autenticar. Verifique seus dados.'
+        );
+      }
     } finally {
       setLoading(false);
     }
