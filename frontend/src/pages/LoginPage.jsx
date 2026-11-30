@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'sonner';
@@ -11,13 +11,16 @@ export default function LoginPage() {
   const [email, setEmail] = useState('login@gmail.com');
   const [password, setPassword] = useState('senha123');
   const [loading, setLoading] = useState(false);
+  const submittingRef = useRef(false); // Trava síncrona contra envio duplo
   const { login, register } = useAuth();
   const navigate = useNavigate();
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (loading) return; // Evita enviar o cadastro duas vezes no duplo clique
+    if (submittingRef.current) return; // Bloqueia imediatamente o 2º POST
+    submittingRef.current = true;
     setLoading(true);
+
     try {
       if (isRegister) {
         await register(name, email, password);
@@ -36,6 +39,7 @@ export default function LoginPage() {
         toast.error(error.response?.data?.mensagem || 'Erro ao autenticar. Verifique seus dados.');
       }
     } finally {
+      submittingRef.current = false;
       setLoading(false);
     }
   }
