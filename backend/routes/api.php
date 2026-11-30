@@ -13,7 +13,7 @@ Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
 Route::get('/stream/{filename}', function ($filename) {
-   $path = storage_path('app/public/songs/' . $filename);
+    $path = storage_path('app/public/songs/' . $filename);
 
     if (!file_exists($path)) {
         abort(404);
@@ -21,6 +21,8 @@ Route::get('/stream/{filename}', function ($filename) {
 
     return response()->file($path, [
         'Content-Type' => 'audio/mpeg',
+        'Accept-Ranges' => 'bytes',
+        'Access-Control-Allow-Origin' => '*',
     ]);
 });
 
