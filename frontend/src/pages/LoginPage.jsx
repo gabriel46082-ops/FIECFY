@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { toast } from 'sonner';
 import logo from '../assets/logo.png';
+import fundo from '../assets/fundo.jpg';
 
 export default function LoginPage() {
   const [isRegister, setIsRegister] = useState(false);
   const [name, setName] = useState('');
-  const [email, setEmail] = useState('aluno@fiecfy.com');
-  const [password, setPassword] = useState('123456');
+  const [email, setEmail] = useState('login@gmail.com');
+  const [password, setPassword] = useState('senha123');
   const [loading, setLoading] = useState(false);
   const { login, register } = useAuth();
   const navigate = useNavigate();
@@ -23,18 +24,21 @@ export default function LoginPage() {
         await login(email, password);
       }
       navigate('/');
-    } catch (err) {
-      toast.error(err.response?.data?.message || 'Erro ao autenticar. Verifique seus dados.');
+    } catch (error) {
+      toast.error(error.response?.data?.message || 'Erro ao autenticar. Verifique seus dados.');
     } finally {
       setLoading(false);
     }
   }
 
+// bg-no-repeat bg-center bg-cover
+
   return (
-    <div className="min-h-screen bg-[url(https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ_D-ZYvAyuhsX9TXl3uyN-DBu-TemzUmvpQHf0xxgUgeYMtjuTJHg4qQc&s=10)] bg-repeat-round from-zinc-900 to-black text-white flex items-center justify-center p-4">
+    <div style={{ backgroundImage: `url(${fundo})` }} // colocando um fundo melhor
+    className="min-h-screen from-zinc-900 to-black text-white flex items-center justify-center p-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-black border border-zinc-800 p-8 rounded-2xl shadow-2xl flex flex-col gap-5"
+        className="w-full max-w-md bg-zinc-700 border opacity-97 border-zinc-600 p-8 rounded-2xl shadow-2xl flex flex-col gap-5"
       >
         <div className="flex flex-col items-center gap-2">
           <div className="w-40 h-12 rounded-full flex items-center justify-center text-black">
@@ -53,8 +57,8 @@ export default function LoginPage() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               required
-              placeholder="Seu nome"
-              className="bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500"
+              placeholder="Digite seu nome aqui"
+              className="border-3 border-b-white border-zinc-900 bg-zinc-900 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-green-500"
             />
           </div>
         )}
@@ -66,8 +70,8 @@ export default function LoginPage() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             required
-            placeholder="aluno@fiecfy.com"
-            className="bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500"
+            placeholder="exemplo@fiecfy.com"
+            className="border-3 border-b-white border-zinc-900 bg-zinc-900 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-green-500"
           />
         </div>
 
@@ -78,8 +82,8 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            placeholder="••••••"
-            className="bg-zinc-800 border border-zinc-700 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-green-500"
+            placeholder="Digite sua senha aqui"
+            className="border-3 border-b-white border-zinc-900 bg-zinc-900 rounded-sm px-4 py-3 text-white focus:outline-none focus:border-green-500"
           />
         </div>
 
@@ -96,7 +100,7 @@ export default function LoginPage() {
           onClick={() => setIsRegister(!isRegister)}
           className="text-sm text-zinc-400 hover:text-white text-center cursor-pointer"
         >
-          {isRegister ? 'Já tem conta? Faça login' : 'Não tem conta? Inscreva-se grátis'}
+          {isRegister ? 'Já tem conta? Faça login' : 'Não tem conta? Inscreva-se GRÁTIS'}
         </button>
       </form>
     </div>
