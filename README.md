@@ -1,4 +1,4 @@
-# 🎵 FIECfy
+# 🎵 fiecfy
 
 Aplicação desenvolvida com **Laravel** no back-end e **React + Tailwind CSS** no front-end.
 
